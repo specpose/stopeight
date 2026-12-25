@@ -15,7 +15,6 @@ _DATA = {'Modules': [
                             ('stopeight.util.editor.modules.file'),#, True),
                             ('stopeight.util.editor.modules.file_wave'),#,True),
                             ('stopeight.util.editor.modules.grapher'),#, False),
-                            ('stopeight.util.editor.modules.analyzer'),#, False),
                     ]
          }
 

@@ -1,7 +1,7 @@
 Stopeight
 =========
 
-Instructions have been tested on Ubuntu 22.10 Kinetic Kudu.
+Instructions have been tested with Python 3.12.
 
 Note: The cmake FindPython module is currently broken because it does not find the NumPy headers if running in a venv and there is no install candidate for a native NumPy-dev package. The Numpy dtype symbols are required for Python module interop.
 

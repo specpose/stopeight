@@ -10,10 +10,6 @@ recursive-include stopeight-clibs/matrix/stopeight-clibs-matrix *.h *.cpp
 #grapher
 recursive-include stopeight-clibs/grapher *.h *.cpp
 recursive-include stopeight-clibs/grapher/python *.h *.cpp
-#analyzer
-recursive-include stopeight-clibs/analyzer *.h *.cpp
-recursive-include stopeight-clibs/analyzer/python *.h *.cpp
-recursive-include stopeight-clibs/analyzer/stopeight-clibs-analyzer *.h *.cpp
 #legacy
 recursive-include stopeight-clibs/legacy *.h *.cpp
 recursive-include stopeight-clibs/legacy/python *.h *.cpp

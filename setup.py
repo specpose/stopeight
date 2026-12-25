@@ -26,18 +26,6 @@ setup( use_scm_version=True,
                optional=False
            ),
            Pybind11Extension(
-               'stopeight.analyzer',
-               [os.path.join('stopeight-clibs','analyzer','python','IFPyAnalyzer.cpp')],
-               include_dirs=_include_dirs + [
-                   os.path.join('stopeight-clibs','analyzer')
-               ],
-               define_macros=_define_macros,
-               library_dirs=_library_dirs,
-               libraries=['stopeight-clibs-analyzer'],
-               language='c++',
-               optional=True
-           ),
-           Pybind11Extension(
                'stopeight.grapher',
                [os.path.join('stopeight-clibs','grapher','python','IFPyGrapher.cpp')],
                include_dirs=_include_dirs + [
