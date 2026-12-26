@@ -43,7 +43,7 @@
 #############################################################################
 
 
-from PyQt5.QtCore import QPoint, QRect, QSize, Qt
+from PyQt5.QtCore import QPoint, QPointF, QRect, QSize, Qt
 from PyQt5.QtGui import QImage, QPainter, QPen, qRgb
 from PyQt5 import QtWidgets
 from PyQt5.QtWidgets import (QColorDialog,
@@ -137,7 +137,8 @@ class ScribbleArea(QtWidgets.QDockWidget):
             del self.data
         self.data = ScribbleData(size=len(self.scribblingData))
         for i,v in enumerate(self.scribblingData):
-            self.data[i]['coords'] = [v[0],v[1]]
+            self.data[i]['x'] = v[0]
+            self.data[i]['y'] = v[1]
         #don't assign new self.data = [], maybe self.data[:] = []
         if type(self.scribblingData) is not type(None):
             del self.scribblingData
@@ -163,11 +164,10 @@ class ScribbleArea(QtWidgets.QDockWidget):
             try:
                 painter.setPen(QPen(self.myPenColor, self.myPenWidth, Qt.SolidLine,Qt.RoundCap, Qt.RoundJoin))
                 for n in range(len(self.scribblingData)-1-self.scribblingDrawIndex):
-                    painter.drawLine(QPoint(self.scribblingData[n+self.scribblingDrawIndex][0],self.scribblingData[n+self.scribblingDrawIndex][1]), QPoint(self.scribblingData[n+1+self.scribblingDrawIndex][0],self.scribblingData[n+1+self.scribblingDrawIndex][1]))
+                    painter.drawLine(QPointF(self.scribblingData[n+self.scribblingDrawIndex][0],self.scribblingData[n+self.scribblingDrawIndex][1]), QPointF(self.scribblingData[n+1+self.scribblingDrawIndex][0],self.scribblingData[n+1+self.scribblingDrawIndex][1]))
             finally:
                 painter.end()
-            rad = self.myPenWidth / 2 + 2
-            self.update(QRect(QPoint(self.scribblingLeft,self.scribblingTop), QPoint(self.scribblingRight,self.scribblingBottom)).normalized().adjusted(-rad, -rad, +rad, +rad))
+            self.update(QRect(QPointF(self.scribblingLeft,self.scribblingTop).toPoint(), QPointF(self.scribblingRight,self.scribblingBottom).toPoint()).normalized())
             self.scribblingDrawIndex=len(self.scribblingData)-1
             self.scribblingTop=self.scribblingBottom=self.scribblingData[-1][1]
             self.scribblingLeft=self.scribblingRight=self.scribblingData[-1][0]
@@ -263,7 +263,7 @@ class ScribbleArea(QtWidgets.QDockWidget):
         try:
             painter.setPen(QPen(color, self.myPenWidth, Qt.SolidLine,Qt.RoundCap, Qt.RoundJoin))
             for first,second in zip(data,data[1:]):
-                painter.drawLine(first['coords'][0],first['coords'][1],second['coords'][0],second['coords'][1])
+                painter.drawLine(first['x'],first['y'],second['x'],second['y'])
         finally:
             painter.end()
         self.update()

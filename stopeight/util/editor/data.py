@@ -2,7 +2,7 @@ from numpy import ndarray
 import numpy
 #todo make static call
 #no module dependency here, so copy of print(array_instance.dtype)
-Vectors_dtype = numpy.dtype({'names':['coords','type','tct_type','cov_type'], 'formats':[('<f8', (2,)),'<i4','<i4','<i4'], 'offsets':[0,16,20,24], 'itemsize':32})
+Vectors_dtype = numpy.dtype({'names':['x','y','type','tct_type','cov_type'], 'formats':['<f8','<f8','<i4','<i4','<i4'], 'offsets':[0,8,16,20,24], 'itemsize':32})
 
 class ScribbleData(ndarray):
     def __new__(cls,*args,**kwargs):
