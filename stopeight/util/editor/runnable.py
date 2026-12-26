@@ -1,6 +1,6 @@
 import sys
-from PySide2.QtWidgets import QApplication,QMainWindow
-from PySide2.QtCore import Qt
+from PyQt5.QtWidgets import QApplication,QMainWindow
+from PyQt5.QtCore import Qt
 
 class EditorWindow(QMainWindow):
     def __init__(self, *args, **kwargs):
