@@ -4,7 +4,7 @@
 import stopeight.logging as log
 log.basicConfig(level=log.DEBUG)
 
-from stopeight.util.editor.runnable import EditorApp
+from stopeight.util.editor.runnable import EditorApp, EditorWindow
 
 from PyQt5 import QtWidgets
 from PyQt5.QtWidgets import QToolBar,QGroupBox,QHBoxLayout
@@ -37,6 +37,7 @@ def main():
 
     import sys
     app = EditorApp()
+    app.window = EditorWindow()
 
     connections = []
 

@@ -23,6 +23,4 @@ class EditorApp(QApplication):
         _instance.setAttribute(Qt.AA_SynthesizeMouseForUnhandledTabletEvents, False)
         return _instance
     def __init__(self, *args, **kwargs):
-        if self.window==None:
-            super().__init__(sys.argv)
-            self.window = EditorWindow()
+        super().__init__(sys.argv)
