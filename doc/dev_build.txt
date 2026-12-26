@@ -3,8 +3,6 @@ Stopeight
 
 Instructions have been tested with Python 3.12.
 
-Note: The cmake FindPython module is currently broken because it does not find the NumPy headers if running in a venv and there is no install candidate for a native NumPy-dev package. The Numpy dtype symbols are required for Python module interop.
-
 Note: The cmake based build system in setup-dev.py provides Qt5 headers for compiling stopeight-clibs-legacy.
 
 Installation
@@ -37,7 +35,7 @@ And finally::
 
 Try the editor for a start. PyQt5 may segfault when running from inside a snap or an IDE-bound shell::
 
-    $ python -m stopeight.util.editor.dispatch
+    $ LD_LIBRARY_PATH="/usr/local/lib" python -m stopeight.util.editor.dispatch
 
 Uninstall from another shell::
 

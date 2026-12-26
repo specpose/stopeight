@@ -4,6 +4,8 @@ from setuptools_scm import get_version
 import os
 _include_dirs=[]
 _qt5_include_dirs=_include_dirs
+#Hack
+_qt5_include_dirs.append(os.path.join('/usr','include','qt5'))
 _define_macros = [ ("__VERSION__","\""+get_version(root='stopeight-clibs')+"\"")]
 _library_dirs = []
 
