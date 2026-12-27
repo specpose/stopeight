@@ -53,7 +53,7 @@ from PyQt5.QtPrintSupport import QPrintDialog, QPrinter
 from PyQt5.QtCore import QEvent
 
 from stopeight.util.editor.runnable import EditorApp
-from stopeight.util.editor.data import ScribbleData
+from stopeight.util.editor.data import ScribbleData, Vectors_dtype
 
 import stopeight.logging as log
 
@@ -77,7 +77,7 @@ class ScribbleArea(QtWidgets.QDockWidget):
         self.myPenColor = Qt.blue
         self.image = QImage()
 
-        self.data = ScribbleData()
+        self.data = ScribbleData((0),dtype=Vectors_dtype)
 
     def setPenColor(self, newColor):
         self.myPenColor = newColor
@@ -135,7 +135,7 @@ class ScribbleArea(QtWidgets.QDockWidget):
         self._drawLines()
         if type(self.data) is not type(None):
             del self.data
-        self.data = ScribbleData(size=len(self.scribblingData))
+        self.data = ScribbleData((len(self.scribblingData)),dtype=Vectors_dtype)
         for i,v in enumerate(self.scribblingData):
             self.data[i]['x'] = v[0]
             self.data[i]['y'] = v[1]
@@ -263,7 +263,7 @@ class ScribbleArea(QtWidgets.QDockWidget):
         try:
             painter.setPen(QPen(color, self.myPenWidth, Qt.SolidLine,Qt.RoundCap, Qt.RoundJoin))
             for first,second in zip(data,data[1:]):
-                painter.drawLine(first['x'],first['y'],second['x'],second['y'])
+                painter.drawLine(QPointF(first['x'],first['y']),QPointF(second['x'],second['y']))
         finally:
             painter.end()
         self.update()
