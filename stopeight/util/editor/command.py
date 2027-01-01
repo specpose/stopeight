@@ -49,14 +49,14 @@ class Algorithm_Run:
         top = module_name+'.'+function_name
         import os
         sub = 'HEAD'
-        import pkg_resources
+        from importlib.metadata import version
         # A module in an external library needs a version attribute
         if not (hasattr(loader[module_name],'version')):
             #get head from current directory (os.getcwd()).endswith('stopeight')
-            if pkg_resources.require('stopeight')[0].version.find('+g'):
-                sub=pkg_resources.require('stopeight')[0].version.split('+g')[1].split('.')[0]
+            if version('stopeight').find('+g')!=-1:
+                sub=version('stopeight').split('+g')[1].split('.')[0]
             else:
-                sub=pkg_resources.require('stopeight')[0].version
+                sub=version('stopeight')
         else:
             #get head from stopeight-clibs
             sub=loader[module_name].version
