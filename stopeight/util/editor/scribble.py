@@ -160,17 +160,17 @@ class ScribbleArea(QtWidgets.QDockWidget):
 
     def _drawLines(self):
         painter = QPainter(self.image)
-        if len(self.scribblingData)>self.scribblingDrawIndex+1:
-            try:
+        try:
+            if len(self.scribblingData)>self.scribblingDrawIndex+1:
                 painter.setPen(QPen(self.myPenColor, self.myPenWidth, Qt.SolidLine,Qt.RoundCap, Qt.RoundJoin))
                 for n in range(len(self.scribblingData)-1-self.scribblingDrawIndex):
                     painter.drawLine(QPointF(self.scribblingData[n+self.scribblingDrawIndex][0],self.scribblingData[n+self.scribblingDrawIndex][1]), QPointF(self.scribblingData[n+1+self.scribblingDrawIndex][0],self.scribblingData[n+1+self.scribblingDrawIndex][1]))
-            finally:
-                painter.end()
-            self.update(QRect(QPointF(self.scribblingLeft,self.scribblingTop).toPoint(), QPointF(self.scribblingRight,self.scribblingBottom).toPoint()).normalized())
-            self.scribblingDrawIndex=len(self.scribblingData)-1
-            self.scribblingTop=self.scribblingBottom=self.scribblingData[-1][1]
-            self.scribblingLeft=self.scribblingRight=self.scribblingData[-1][0]
+                self.update(QRect(QPointF(self.scribblingLeft,self.scribblingTop).toPoint(), QPointF(self.scribblingRight,self.scribblingBottom).toPoint()).normalized())
+                self.scribblingDrawIndex=len(self.scribblingData)-1
+                self.scribblingTop=self.scribblingBottom=self.scribblingData[-1][1]
+                self.scribblingLeft=self.scribblingRight=self.scribblingData[-1][0]
+        finally:
+            painter.end()
 
     #todo: Remove try/catch in tableteventrealease
     #todo: Switch to hiResGlobalX; remainder: global - int(global); QWidget mapFromGlobal

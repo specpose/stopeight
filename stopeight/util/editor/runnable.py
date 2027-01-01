@@ -6,6 +6,9 @@ class EditorWindow(QMainWindow):
     def __init__(self, *args, **kwargs):
         s = super().__init__(*args, **kwargs)
         self.setWindowTitle("Editor")
+    def closeEvent(self, event):
+        EditorApp().quit()
+        event.accept()
 
 # Singleton
 class EditorApp(QApplication):
