@@ -2,7 +2,7 @@
 
 # Copyright (C) 2009-2016 Specific Purpose Software GmbH
 
-from stopeight.util.editor.data import ScribbleData
+from stopeight.util.editor.data import ScribbleData, Vectors_dtype
 from stopeight.util.editor.scribble import ScribbleArea
 
 import stopeight.logging as log
@@ -40,7 +40,7 @@ def _read(path):
     if path.endswith('.npy'):
         import numpy
         arr = numpy.load(path)
-        if arr.dtype==ScribbleData().dtype:
+        if arr.dtype==Vectors_dtype:
             arr=arr.view(ScribbleData)
         return arr
     elif path.endswith('.json'):
@@ -70,8 +70,8 @@ def _to_file(path,data):
     #picl.dump(_DATA['MyScribble'].INPUT)
 
     import numpy
-    if type(data).__bases__[0] == numpy.ndarray:
-        numpy.save(path,data,allow_pickle=True,fix_imports=True)#python3: fix_imports=False
+    if numpy.ndarray in type(data).__bases__:
+        numpy.save(path,data,allow_pickle=True)
     else:
         import json
         f = open(path+'.json','w')
